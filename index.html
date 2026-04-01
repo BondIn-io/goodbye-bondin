@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Coming soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --text: #1a1d24;
+      --muted: #5c6370;
+      --line: #e2e5eb;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "DM Sans", system-ui, sans-serif;
+      font-optical-sizing: auto;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 38rem;
+      width: 100%;
+      text-align: center;
+    }
+    .bondin {
+      font-weight: 600;
+      color: var(--text);
+      padding: 0 0.12em;
+      background: linear-gradient(180deg, transparent 58%, rgba(37, 99, 235, 0.28) 58%);
+      border-radius: 3px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    h1 {
+      font-size: clamp(1.5rem, 4vw, 1.85rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.75rem;
+      line-height: 1.25;
+    }
+    p.reason {
+      margin: 0 0 1.35rem;
+      color: var(--text);
+      font-size: 1.02rem;
+      line-height: 1.7;
+      text-align: left;
+    }
+    p.lead {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+      margin: 1.75rem 0 1.5rem;
+    }
+    .countdown div {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.85rem 0.5rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    .countdown .num {
+      font-size: 1.65rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+    .countdown .lbl {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+    .trust {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0;
+      padding: 1rem 1.1rem;
+      background: var(--accent-soft);
+      border-radius: 10px;
+      border: 1px solid rgba(37, 99, 235, 0.12);
+    }
+    @media (max-width: 380px) {
+      .countdown { gap: 0.4rem; }
+      .countdown .num { font-size: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>We’re transitioning from <span class="bondin">BondIn</span> to something new</h1>
+    <p class="reason">
+      We did what so many excited startups do: we kept adding features, but we never really stopped to evaluate whether each idea was the right one, or what would actually make our users’ lives easier and more meaningful. Looking back, that’s on us—and we’ve learned from it. This decision comes from that honesty: we’re stepping back, evaluating carefully, and holding onto our last hope of presenting our best idea the way it deserves.
+    </p>
+    <p class="lead">We plan to share more in the next 30 days.</p>
+    <div class="countdown" id="cd" aria-live="polite">
+      <div><div class="num" id="cd-d">—</div><div class="lbl">Days</div></div>
+      <div><div class="num" id="cd-h">—</div><div class="lbl">Hours</div></div>
+      <div><div class="num" id="cd-m">—</div><div class="lbl">Minutes</div></div>
+      <div><div class="num" id="cd-s">—</div><div class="lbl">Seconds</div></div>
+    </div>
+    <p class="trust">
+      Your data is safe. Any subscriptions you have remain safe and unchanged.
+    </p>
+  </main>
+  <script>
+    (function () {
+      var end = new Date(2026, 4, 1, 0, 0, 0, 0);
+      function pad(n) { return n < 10 ? "0" + n : String(n); }
+      function tick() {
+        var now = new Date();
+        var ms = Math.max(0, end - now);
+        var s = Math.floor(ms / 1000);
+        var days = Math.floor(s / 86400);
+        s %= 86400;
+        var h = Math.floor(s / 3600);
+        s %= 3600;
+        var m = Math.floor(s / 60);
+        var sec = s % 60;
+        document.getElementById("cd-d").textContent = days;
+        document.getElementById("cd-h").textContent = pad(h);
+        document.getElementById("cd-m").textContent = pad(m);
+        document.getElementById("cd-s").textContent = pad(sec);
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
