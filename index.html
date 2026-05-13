@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Coming soon</title>
+  <title>BondIn moved to DevSketches</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
@@ -15,7 +15,9 @@
       --muted: #5c6370;
       --line: #e2e5eb;
       --accent: #2563eb;
+      --accent-dark: #1d4ed8;
       --accent-soft: rgba(37, 99, 235, 0.08);
+      --success-soft: rgba(22, 163, 74, 0.09);
     }
     * { box-sizing: border-box; }
     body {
@@ -32,11 +34,11 @@
       line-height: 1.6;
     }
     main {
-      max-width: 38rem;
+      max-width: 46rem;
       width: 100%;
       text-align: center;
     }
-    .bondin {
+    .brand {
       font-weight: 600;
       color: var(--text);
       padding: 0 0.12em;
@@ -46,9 +48,8 @@
       -webkit-box-decoration-break: clone;
     }
     h1 {
-      font-size: clamp(1.5rem, 4vw, 1.85rem);
+      font-size: clamp(1.6rem, 4vw, 2.1rem);
       font-weight: 600;
-      letter-spacing: -0.02em;
       margin: 0 0 0.75rem;
       line-height: 1.25;
     }
@@ -58,6 +59,51 @@
       font-size: 1.02rem;
       line-height: 1.7;
       text-align: left;
+    }
+    .courses {
+      display: grid;
+      gap: 0.75rem;
+      margin: 1.4rem 0 1.5rem;
+      text-align: left;
+    }
+    .course {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    .course h2 {
+      font-size: 1rem;
+      line-height: 1.35;
+      margin: 0 0 0.45rem;
+      font-weight: 600;
+    }
+    .course p {
+      margin: 0 0 0.75rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .course-link,
+    .redirect-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.6rem;
+      border-radius: 8px;
+      padding: 0.65rem 0.95rem;
+      color: #fff;
+      background: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      line-height: 1.2;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+    .course-link:hover,
+    .redirect-link:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
     }
     p.lead {
       margin: 0 0 1.5rem;
@@ -73,7 +119,7 @@
     .countdown div {
       background: #fff;
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 8px;
       padding: 0.85rem 0.5rem;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
     }
@@ -97,39 +143,137 @@
       margin: 0;
       padding: 1rem 1.1rem;
       background: var(--accent-soft);
-      border-radius: 10px;
+      border-radius: 8px;
       border: 1px solid rgba(37, 99, 235, 0.12);
+    }
+    .redirect {
+      margin: 1.35rem 0 1rem;
+      padding: 1rem;
+      background: var(--success-soft);
+      border: 1px solid rgba(22, 163, 74, 0.16);
+      border-radius: 8px;
+    }
+    .redirect[hidden] {
+      display: none;
+    }
+    .redirect p {
+      margin: 0 0 0.85rem;
+      color: var(--text);
+      font-size: 0.98rem;
     }
     @media (max-width: 380px) {
       .countdown { gap: 0.4rem; }
       .countdown .num { font-size: 1.35rem; }
+      .course-link,
+      .redirect-link { width: 100%; }
     }
   </style>
 </head>
 <body>
   <main>
-    <h1>We’re transitioning from <span class="bondin">BondIn</span> to something new</h1>
+    <h1><span class="brand">BondIn</span> has moved to <span class="brand">DevSketches</span></h1>
     <p class="reason">
-      We did what so many excited startups do: we kept adding features, but we never really stopped to evaluate whether each idea was the right one, or what would actually make our users’ lives easier and more meaningful. Looking back, that’s on us—and we’ve learned from it. This decision comes from that honesty: we’re stepping back, evaluating carefully, and holding onto our last hope of presenting our best idea the way it deserves.
+      BondIn is now deprecated as we move into DevSketches. We prioritize what is really important: keeping your lifetime course access clear, safe, and easy to reach. If you bought lifetime access to either of these courses on BondIn, your access now lives on DevSketches.
     </p>
-    <p class="lead">We plan to share more in the next 30 days.</p>
+    <section class="courses" aria-label="Courses moved to DevSketches">
+      <article class="course">
+        <h2>Master System Design from Fundamentals to Scalable Architectures - Cracking Real Interviews</h2>
+        <p>Moved from bondin.io to devsketches.com.</p>
+        <a class="course-link" href="https://devsketches.com/lavakumar_thatisetti/streams/master-system-design-from-fundamentals-to-scalable-architectures--cracking-real-interviews">Open on DevSketches</a>
+      </article>
+      <article class="course">
+        <h2>Mastering Low Level Design - Machine Coding</h2>
+        <p>Moved from bondin.io to devsketches.com.</p>
+        <a class="course-link" href="https://devsketches.com/lavakumar_thatisetti/streams/mastering-low-level-design--machine-coding">Open on DevSketches</a>
+      </article>
+    </section>
+    <p class="lead" id="countdown-lead">The BondIn migration timer runs through May 17, 2026.</p>
     <div class="countdown" id="cd" aria-live="polite">
       <div><div class="num" id="cd-d">—</div><div class="lbl">Days</div></div>
       <div><div class="num" id="cd-h">—</div><div class="lbl">Hours</div></div>
       <div><div class="num" id="cd-m">—</div><div class="lbl">Minutes</div></div>
       <div><div class="num" id="cd-s">—</div><div class="lbl">Seconds</div></div>
     </div>
+    <div class="redirect" id="redirect-panel" hidden>
+      <p id="redirect-message">The timer has ended. You will be redirected to DevSketches in <strong id="redirect-seconds">10</strong> <span id="redirect-unit">seconds</span>.</p>
+      <a class="redirect-link" id="redirect-link" href="https://devsketches.com/">Move to DevSketches now</a>
+    </div>
     <p class="trust">
-      Your data is safe. Any subscriptions you have remain safe and unchanged.
+      Your lifetime course access is safe. Any active subscriptions remain safe and unchanged.
     </p>
   </main>
   <script>
     (function () {
-      var end = new Date(2026, 4, 1, 0, 0, 0, 0);
+      var end = new Date(2026, 4, 18, 0, 0, 0, 0);
+      var redirectDelaySeconds = 10;
+      var defaultRedirectUrl = "https://devsketches.com/";
+      var courseRedirects = [
+        {
+          from: "/lavakumar_thatisetti/streams/master-system-design-from-fundamentals-to-scalable-architectures--cracking-real-interviews",
+          to: "https://devsketches.com/lavakumar_thatisetti/streams/master-system-design-from-fundamentals-to-scalable-architectures--cracking-real-interviews"
+        },
+        {
+          from: "/lavakumar_thatisetti/streams/mastering-low-level-design--machine-coding",
+          to: "https://devsketches.com/lavakumar_thatisetti/streams/mastering-low-level-design--machine-coding"
+        }
+      ];
+      var countdownTimer;
+      var redirectTimer;
+      var redirectStarted = false;
+
       function pad(n) { return n < 10 ? "0" + n : String(n); }
+      function normalizedPath(path) {
+        return path.replace(/\/+$/, "") || "/";
+      }
+      function getRedirectUrl() {
+        var currentPath = normalizedPath(window.location.pathname);
+        for (var i = 0; i < courseRedirects.length; i += 1) {
+          if (normalizedPath(courseRedirects[i].from) === currentPath) {
+            return courseRedirects[i].to;
+          }
+        }
+        return defaultRedirectUrl;
+      }
+      function setCountdown(days, hours, minutes, seconds) {
+        document.getElementById("cd-d").textContent = days;
+        document.getElementById("cd-h").textContent = pad(hours);
+        document.getElementById("cd-m").textContent = pad(minutes);
+        document.getElementById("cd-s").textContent = pad(seconds);
+      }
+      function startRedirect() {
+        var redirectUrl = getRedirectUrl();
+        var remaining = redirectDelaySeconds;
+        var panel = document.getElementById("redirect-panel");
+        var seconds = document.getElementById("redirect-seconds");
+        var unit = document.getElementById("redirect-unit");
+        var link = document.getElementById("redirect-link");
+
+        redirectStarted = true;
+        document.getElementById("countdown-lead").textContent = "The BondIn migration timer ended after May 17, 2026.";
+        link.href = redirectUrl;
+        panel.hidden = false;
+        seconds.textContent = remaining;
+        unit.textContent = remaining === 1 ? "second" : "seconds";
+
+        redirectTimer = setInterval(function () {
+          remaining -= 1;
+          seconds.textContent = Math.max(0, remaining);
+          unit.textContent = remaining === 1 ? "second" : "seconds";
+          if (remaining <= 0) {
+            clearInterval(redirectTimer);
+            window.location.replace(redirectUrl);
+          }
+        }, 1000);
+      }
       function tick() {
         var now = new Date();
-        var ms = Math.max(0, end - now);
+        var ms = end - now;
+        if (ms <= 0) {
+          setCountdown(0, 0, 0, 0);
+          clearInterval(countdownTimer);
+          if (!redirectStarted) startRedirect();
+          return;
+        }
         var s = Math.floor(ms / 1000);
         var days = Math.floor(s / 86400);
         s %= 86400;
@@ -137,13 +281,12 @@
         s %= 3600;
         var m = Math.floor(s / 60);
         var sec = s % 60;
-        document.getElementById("cd-d").textContent = days;
-        document.getElementById("cd-h").textContent = pad(h);
-        document.getElementById("cd-m").textContent = pad(m);
-        document.getElementById("cd-s").textContent = pad(sec);
+        setCountdown(days, h, m, sec);
       }
       tick();
-      setInterval(tick, 1000);
+      if (!redirectStarted) {
+        countdownTimer = setInterval(tick, 1000);
+      }
     })();
   </script>
 </body>
